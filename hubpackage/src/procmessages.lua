@@ -166,14 +166,37 @@ local function process_message(topic, msg)
         if dtype == 'MotionPlus' then
         
           motionplus(device, msg)
-
+      
         elseif dtype == 'Switch' then
+          local state_payload
+
           if value == device.preferences.switchon then
             device:emit_event(capabilities.switch.switch.on())
+            state_payload = device.preferences.switchon
           elseif value == device.preferences.switchoff then
             device:emit_event(capabilities.switch.switch.off())
+            state_payload = device.preferences.switchoff
           else
             log.warn ('Unconfigured switch value received')
+          end
+
+          if state_payload
+              and device.preferences.publish == true
+              and device.preferences.pubtopic
+              and device.preferences.pubtopic ~= ''
+              and topic ~= device.preferences.pubtopic
+              and client
+              and client_reset_inprogress == false then
+
+            local pubqos = tonumber(
+              (device.preferences.qos or 'qos0'):match('qos(%d)$')
+            ) or 0
+
+            client:publish{
+              topic = device.preferences.pubtopic,
+              payload = state_payload,
+              qos = pubqos
+            }
           end
           
         elseif dtype == 'Button' then  
