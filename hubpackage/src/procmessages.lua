@@ -195,7 +195,8 @@ local function process_message(topic, msg)
             client:publish{
               topic = device.preferences.pubtopic,
               payload = state_payload,
-              qos = pubqos
+              qos = pubqos,
+              retain = device.preferences.pubtopic:match('/state$') ~= nil
             }
           end
           
