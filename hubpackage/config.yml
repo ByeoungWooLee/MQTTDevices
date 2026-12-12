@@ -1,5 +1,5 @@
-name: 'MQTT Devices V1.9'
-packageKey: 'mqttdevicesv1'
+name: 'MQTT Devices V1.9 HA TEST'
+packageKey: 'mqttdevicesv1hatest'
 permissions:
-    lan: {}
-    discovery: {}
+  lan: {}
+  discovery: {}
