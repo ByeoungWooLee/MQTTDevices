@@ -488,7 +488,7 @@ local function discovery_handler(driver, _, should_continue)
     local MFG_NAME = 'SmartThings Community'
     local MODEL = 'MQTTCreatorV1'
     local VEND_LABEL = MASTERLABEL           --update; change for testing
-    local ID = 'MQTTDev_Masterv1'               --change for testing
+    local ID = 'MQTTDev_Masterv1_HATEST'               --change for testing
     local PROFILE = MASTERPROFILE           --update; change for testing
 
     -- Create master creator device
