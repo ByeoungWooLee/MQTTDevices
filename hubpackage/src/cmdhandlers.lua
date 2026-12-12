@@ -37,9 +37,12 @@ local function publish_message(device, payload, opt_topic, opt_qos)
     assert(client:publish{
       topic = pubtopic,
       payload = payload,
-      qos = tonumber(pubqos)
+      qos = tonumber(pubqos),
+      retain = device.device_network_id:match('MQTT_(.+)_+') == 'Switch'
+               and pubtopic:match('/state$') ~= nil
     })
-    
+
+   
     log.debug (string.format('Message "%s" published to topic %s with qos=%d', payload, pubtopic, tonumber(pubqos)))
     
   end
